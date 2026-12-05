@@ -67,7 +67,7 @@ public final class LanguageServer: Sendable {
         defer { pool.shutdown() }
         return await run(
             reading: FileDescriptorChunks(descriptor: 0, pool: pool),
-            writingTo: StandardOutputSink()
+            writingTo: DescriptorWriter.standardOutput
         )
     }
 
@@ -84,9 +84,4 @@ public final class LanguageServer: Sendable {
             "serverInfo": ["name": .string(name), "version": .string(version)]
         ]
     }
-}
-
-/// Standard output as a connection's sink: whole messages, serialized, a client that has gone as an error.
-struct StandardOutputSink: JSONRPCSink {
-    func write(_ bytes: [UInt8]) async throws { try DescriptorWriter.standardOutput.write(bytes) }
 }
