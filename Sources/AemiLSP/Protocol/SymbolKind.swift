@@ -27,37 +27,14 @@ public enum SymbolKind: Int, Sendable, Hashable, Codable, CaseIterable {
     case `operator` = 25
     case typeParameter = 26
 
+    private static let names = [
+        "file", "module", "namespace", "package", "class", "method", "property", "field", "constructor", "enum",
+        "interface", "function", "variable", "constant", "string", "number", "boolean", "array", "object", "key",
+        "null", "enumMember", "struct", "event", "operator", "typeParameter"
+    ]
+
     /// Lower-camel LSP kind name (`"class"`, `"method"`, `"typeParameter"`, …).
-    public var name: String {
-        switch self {
-            case .file: "file"
-            case .module: "module"
-            case .namespace: "namespace"
-            case .package: "package"
-            case .class: "class"
-            case .method: "method"
-            case .property: "property"
-            case .field: "field"
-            case .constructor: "constructor"
-            case .enum: "enum"
-            case .interface: "interface"
-            case .function: "function"
-            case .variable: "variable"
-            case .constant: "constant"
-            case .string: "string"
-            case .number: "number"
-            case .boolean: "boolean"
-            case .array: "array"
-            case .object: "object"
-            case .key: "key"
-            case .null: "null"
-            case .enumMember: "enumMember"
-            case .struct: "struct"
-            case .event: "event"
-            case .operator: "operator"
-            case .typeParameter: "typeParameter"
-        }
-    }
+    public var name: String { Self.names[rawValue - 1] }
 
     /// Resolves a raw LSP kind integer to its name, or `"symbol"` when unrecognized.
     public static func name(forRawValue value: Int) -> String {
