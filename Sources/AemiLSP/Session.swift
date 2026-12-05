@@ -54,6 +54,16 @@ final class Session: Sendable {
 
     func onExit(_ action: @escaping @Sendable () -> Void) { box.state.withLock { $0.onExit = action } }
 
+    /// Releases the connection, client, and exit callback once the server loop has finished so the
+    /// Session <-> JSONRPCConnection <-> LanguageClient cycle is broken cleanly.
+    func disconnect() {
+        box.state.withLock { state in
+            state.connection = nil
+            state.onExit = nil
+            state.phase = .waiting
+        }
+    }
+
     var exitCode: Int32 { box.state.withLock { $0.exitCode } }
 
     // MARK: Requests

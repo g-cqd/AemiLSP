@@ -57,18 +57,22 @@ public final class LanguageServer: Sendable {
         await connection.run(reading: input)
         reader.cancel()
         await session.events.idle()
-        return session.exitCode
+        let code = session.exitCode
+        session.disconnect()
+        return code
     }
 
     /// Serves the client on standard input and output, as an editor runs a server; returns the exit code.
     public func runStandardStreams() async -> Int32 {
         DescriptorWriter.ignoreBrokenPipeSignal()
         let pool = BlockingOffloadPool(width: 1)
-        defer { pool.shutdown() }
-        return await run(
+        let code = await run(
             reading: FileDescriptorChunks(descriptor: 0, pool: pool),
             writingTo: DescriptorWriter.standardOutput
         )
+        // Do not call pool.shutdown() while a reader thread may still be blocked inside read(0, ...)
+        // after an exit notification or framing error before stdin closes; process exit tears it down.
+        return code
     }
 
     /// The `initialize` result.
