@@ -23,8 +23,8 @@ let packageDependencies: [Package.Dependency] =
     local
     ? [.package(path: "../aemi"), .package(path: "../AemiJSON"), collections]
     : [
-        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.0"),
-        .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.1.4"),
+        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.8"),
+        .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.2.9"),
         collections
     ]
 
