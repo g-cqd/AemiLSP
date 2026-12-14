@@ -6,9 +6,9 @@ import Testing
 
 struct DocumentTests {
     @Test func `file URIs to paths and back, percent-encoded as UTF-8`() {
-        let uri = DocumentURI(filePath: "/home/a b/é#1.swift")
-        #expect(uri.rawValue == "file:///home/a%20b/%C3%A9%231.swift")
-        #expect(uri.filePath == "/home/a b/é#1.swift")
+        let uri = DocumentURI(filePath: "/tmp/a b/é#1.swift")
+        #expect(uri.rawValue == "file:///tmp/a%20b/%C3%A9%231.swift")
+        #expect(uri.filePath == "/tmp/a b/é#1.swift")
         #expect(DocumentURI("file://localhost/tmp/x.swift").filePath == "/tmp/x.swift")
         #expect(DocumentURI("FILE:///tmp/x.swift?query#fragment").filePath == "/tmp/x.swift")
         #expect(DocumentURI("untitled:Untitled-1").filePath == nil)

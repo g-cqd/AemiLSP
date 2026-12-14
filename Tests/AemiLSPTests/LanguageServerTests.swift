@@ -6,17 +6,17 @@ import Testing
 
 @testable import AemiLSP
 
-/// A service that reports each document's lines holding `TODO`, answers hover with the document's version, and has one slow
+/// A service that reports each document's lines holding `NOTE`, answers hover with the document's version, and has one slow
 /// request for cancellation.
-private struct TodoService: LanguageService {
+private struct NoteService: LanguageService {
     var capabilities: [String: JSONValue] { ["hoverProvider": true] }
 
     func documentChanged(_ document: TextDocument, client: LanguageClient) async {
         var diagnostics: [Diagnostic] = []
         for line in 0 ..< document.lines.lineCount
-        where document.lines.content(ofLine: line).starts(with: Array("TODO".utf8)) {
+        where document.lines.content(ofLine: line).starts(with: Array("NOTE".utf8)) {
             let start = Position(line: line, character: 0)
-            diagnostics.append(Diagnostic(range: Range(at: start), severity: .warning, source: "todo", message: "TODO"))
+            diagnostics.append(Diagnostic(range: Range(at: start), severity: .warning, source: "note", message: "NOTE"))
         }
         await client.publishDiagnostics(diagnostics, for: document.uri, version: document.version)
     }
@@ -38,7 +38,7 @@ private struct TodoService: LanguageService {
 }
 
 @Suite(.timeLimit(.minutes(1))) struct LanguageServerTests {
-    private func server(_ service: some LanguageService = TodoService()) -> LanguageServer {
+    private func server(_ service: some LanguageService = NoteService()) -> LanguageServer {
         LanguageServer(name: "test", version: "1.0", service: service)
     }
 
@@ -86,13 +86,13 @@ private struct TodoService: LanguageService {
     }
 
     @Test func `documents: open, incremental changes in UTF-16, diagnostics, close clears them`() async throws {
-        let service = TodoService()
+        let service = NoteService()
         let client = ScriptedClient(server(service))
         _ = try await client.start()
-        try client.open("file:///a.swift", "let 😀 = 1\nTODO one\n")
+        try client.open("file:///a.swift", "let 😀 = 1\nNOTE one\n")
         let first = try #require(try await client.notification("textDocument/publishDiagnostics"))
         #expect(first["diagnostics"].array?.count == 1 && first["version"].int == 1)
-        // Replace `1` (UTF-16 column 9, after the surrogate pair) by `2`, and add a TODO line.
+        // Replace `1` (UTF-16 column 9, after the surrogate pair) by `2`, and add a NOTE line.
         try client.notify(
             "textDocument/didChange",
             [
@@ -101,7 +101,7 @@ private struct TodoService: LanguageService {
                     ["range": ["start": ["line": 0, "character": 9], "end": ["line": 0, "character": 10]], "text": "2"],
                     [
                         "range": ["start": ["line": 2, "character": 0], "end": ["line": 2, "character": 0]],
-                        "text": "TODO two\n"
+                        "text": "NOTE two\n"
                     ]
                 ]
             ]
