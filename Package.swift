@@ -24,7 +24,7 @@ let packageDependencies: [Package.Dependency] =
     ? [.package(path: "../aemi"), .package(path: "../AemiJSON"), collections]
     : [
         .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.13"),
-        .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.2.9"),
+        .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.2.10"),
         collections
     ]
 
