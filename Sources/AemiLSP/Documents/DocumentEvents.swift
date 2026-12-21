@@ -1,4 +1,4 @@
-internal import Synchronization
+internal import AemiKernel
 
 /// Runs a service's document handlers one document at a time and in order, without holding up the reader: while a handler
 /// runs for a document, only the latest event for it waits, the ones in between are skipped. A document that changes on
@@ -18,7 +18,7 @@ final class DocumentEvents: Sendable {
         var nextDrain = 0
     }
 
-    private let state = Mutex(State())
+    private let state = Lock(State())
     private let handler: Handler
 
     init(handler: @escaping Handler) { self.handler = handler }

@@ -23,8 +23,8 @@ let packageDependencies: [Package.Dependency] =
     local
     ? [.package(path: "../aemi"), .package(path: "../AemiJSON"), collections]
     : [
-        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.13"),
-        .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.2.10"),
+        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.14"),
+        .package(url: "https://github.com/g-cqd/AemiJSON.git", from: "0.2.12"),
         collections
     ]
 
@@ -39,6 +39,7 @@ let package = Package(
         .target(
             name: "AemiLSP",
             dependencies: [
+                .product(name: "AemiKernel", package: "Aemi"),
                 .product(name: "AemiText", package: "Aemi"),
                 .product(name: "AemiIO", package: "Aemi"),
                 .product(name: "AemiRuntime", package: "Aemi"),
@@ -48,6 +49,13 @@ let package = Package(
             ],
             swiftSettings: strictSettings
         ),
-        .testTarget(name: "AemiLSPTests", dependencies: ["AemiLSP"], swiftSettings: strictSettings)
+        .testTarget(
+            name: "AemiLSPTests",
+            dependencies: [
+                "AemiLSP",
+                .product(name: "AemiKernel", package: "Aemi")
+            ],
+            swiftSettings: strictSettings
+        )
     ]
 )

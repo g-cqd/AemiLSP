@@ -1,5 +1,5 @@
+import AemiKernel
 import AemiText
-import Synchronization
 import Testing
 
 @testable import AemiLSP
@@ -44,7 +44,7 @@ struct DocumentTests {
     }
 
     @Test func `a document's handler runs once at a time, and skips to the latest`() async {
-        let calls = Mutex<[Int]>([])
+        let calls = Lock<[Int]>([])
         let gate = AsyncStream<Void>.makeStream()
         let events = DocumentEvents { event in
             guard case .changed(let document) = event else { return }

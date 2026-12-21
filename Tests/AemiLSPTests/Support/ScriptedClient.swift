@@ -1,6 +1,6 @@
 import AemiJSON
 import AemiJSONRPC
-import Synchronization
+import AemiKernel
 
 @testable import AemiLSP
 
@@ -9,7 +9,7 @@ final class ScriptedClient: Sendable {
     private let sink = Sink()
     private let feed: AsyncThrowingStream<[UInt8], any Error>.Continuation
     private let run: Task<Int32, Never>
-    private let nextID = Mutex(0)
+    private let nextID = Lock(0)
 
     init(_ server: LanguageServer) {
         let (input, feed) = AsyncThrowingStream<[UInt8], any Error>.makeStream()
@@ -86,7 +86,7 @@ final class ScriptedClient: Sendable {
 
     /// What the server wrote.
     private final class Sink: JSONRPCSink {
-        let written = Mutex<[UInt8]>([])
+        let written = Lock<[UInt8]>([])
 
         func write(_ bytes: [UInt8]) async throws { written.withLock { $0 += bytes } }
     }

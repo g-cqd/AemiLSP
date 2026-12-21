@@ -1,7 +1,7 @@
 internal import AemiJSON
 internal import AemiJSONRPC
+internal import AemiKernel
 internal import AemiText
-internal import Synchronization
 
 /// One client's session: where it is in the lifecycle, its documents, and the routing of its messages. Requests are admitted
 /// and notifications handled on the connection's reader, in the order they arrive.
@@ -22,7 +22,7 @@ final class Session: Sendable {
 
     /// The state, in a box the document handler can hold before the session is initialized.
     private final class Box: Sendable {
-        let state = Mutex(State())
+        let state = Lock(State())
     }
 
     private let box = Box()

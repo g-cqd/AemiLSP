@@ -1,4 +1,4 @@
-internal import Synchronization
+internal import AemiKernel
 
 /// The open documents, changed on the connection's reader in the order the client's notifications arrive, and read from
 /// anywhere.
@@ -10,7 +10,7 @@ final class DocumentStore: Sendable {
         var nextOpening = 0
     }
 
-    private let state = Mutex(State())
+    private let state = Lock(State())
     /// The most documents kept open: a client that opens more without closing any loses the least recently opened.
     let capacity: Int
 
